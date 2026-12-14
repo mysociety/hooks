@@ -110,7 +110,7 @@ function diff_changes($pr) {
 
 function set_template_check($pr, $templates) {
     $repo = $pr->head->repo;
-    $title = count($templates) == 0 ? 'No core template changes' : count($templates) == 1 ? 'One core template change needs checking' : count($templates) . " core template changes need checking";
+    $title = count($templates) == 0 ? 'No core template changes' : (count($templates) == 1 ? 'One core template change needs checking' : count($templates) . " core template changes need checking");
     $summary = '';
     foreach ($templates as $template) {
         $default_cobrand = ($template['type'] == 'web') ? 'base' : 'default';
